@@ -1,8 +1,8 @@
-"""Навчальний каркас для лабораторної роботи №3.
+\
+\
+\
+\
 
-Навмисно незавершені маршрути /login, /auth/callback і перевірка прав.
-Мета роботи — реалізувати їх самостійно з використанням Authlib.
-"""
 from __future__ import annotations
 
 import hmac
@@ -20,14 +20,14 @@ from variants import VARIANTS
 load_dotenv()
 app = Flask(__name__)
 
-# Задайте власний секрет у .env. Не використовуйте постійний секрет із прикладів.
+
 if not os.getenv("FLASK_SECRET_KEY"):
     raise RuntimeError("Задайте FLASK_SECRET_KEY у локальному файлі .env (див. README).")
 app.config.update(
     SECRET_KEY=os.environ["FLASK_SECRET_KEY"],
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    # Для локального http://localhost вимкнено. У production HTTPS => True.
+
     SESSION_COOKIE_SECURE=False,
     PERMANENT_SESSION_LIFETIME=timedelta(minutes=30),
 )
@@ -49,13 +49,13 @@ if client_id and client_secret:
 
 
 def current_user() -> dict | None:
-    """Мінімальний профіль користувача у локальній сесії."""
+
     user = session.get("user")
     return user if isinstance(user, dict) and user.get("sub") else None
 
 
 def role_for_sub(google_sub: str) -> str:
-    """Локальні права, не Google-області доступу. Адміністратор визначається сервером."""
+
     editor_sub = os.getenv("LAB_EDITOR_SUB", "")
     return "editor" if editor_sub and google_sub == editor_sub else "viewer"
 
