@@ -1,13 +1,3 @@
-\
-\
-\
-\
-\
-\
-\
-\
-\
-
 import os
 
 import pytest
